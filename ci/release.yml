@@ -1,0 +1,166 @@
+# This workflow lives in ci/ because the connected GitHub app cannot push files
+# under .github/workflows (no workflows permission). Actions is also disabled on
+# this account right now. Move this file to .github/workflows/release.yml when
+# Actions is available again.
+name: release
+
+# Builds Linux and Windows packages (CLI and desktop app) and attaches them to
+# a GitHub release. Run it from the Actions tab or by pushing a v* tag.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cli:
+    name: cli (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            jre_os: linux
+            artifact: wayglass-linux-x64
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            jre_os: windows
+            artifact: wayglass-windows-x64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ matrix.artifact }}-cargo
+
+      - name: Build CLI
+        run: cargo build --release --locked -p wayglass-cli --target ${{ matrix.target }}
+
+      - name: Fetch Heritrix 3.19.0
+        shell: bash
+        run: |
+          curl -sSL -o heritrix.zip https://repo1.maven.org/maven2/org/archive/heritrix/heritrix/3.19.0/heritrix-3.19.0.zip \
+            || curl -sSL -o heritrix.zip https://github.com/internetarchive/heritrix3/releases/download/heritrix-3.19.0/heritrix-3.19.0.zip
+          unzip -q heritrix.zip -d heritrix-extract
+
+      - name: Build a trimmed Java 21 runtime with jlink
+        shell: bash
+        run: |
+          if [ "${{ matrix.jre_os }}" = "windows" ]; then os=windows; else os=linux; fi
+          curl -sSL -o jdk.tar.gz "https://api.adoptium.net/v3/binary/latest/21/ga/${os}/x64/jdk/hotspot/normal/eclipse"
+          mkdir -p jdk
+          tar -xzf jdk.tar.gz -C jdk --strip-components=1
+          MODULES=java.base,java.logging,java.xml,java.sql,java.management,java.naming,java.net.http,java.security.jgss,jdk.crypto.ec,jdk.zipfs,java.desktop,java.instrument,jdk.unsupported,jdk.httpserver,java.scripting,java.compiler
+          "$(ls -d jdk/bin/jlink* | head -1)" --add-modules "$MODULES" --no-man-pages --no-header-files --compress=zip-6 --output jre-trimmed
+          rm -rf jdk jdk.tar.gz
+
+      - name: Verify the runtime can start Heritrix
+        shell: bash
+        run: |
+          HERITRIX_HOME="$(dirname "$(find heritrix-extract -maxdepth 2 -name 'heritrix*.jar' -path '*lib*' | head -1)")/.."
+          if [ -f "$HERITRIX_HOME/bin/java" ]; then echo "unexpected"; fi
+          LAUNCHER="jre-trimmed/bin/java"
+          [ -f "jre-trimmed/bin/java.exe" ] && LAUNCHER="jre-trimmed/bin/java.exe"
+          "$LAUNCHER" -Dheritrix.home="$HERITRIX_HOME" -cp "$HERITRIX_HOME/lib/*" org.archive.crawler.Heritrix --help || exit 1
+          echo "HERITRIX_HOME=$HERITRIX_HOME" >> "$GITHUB_ENV"
+
+      - name: Stage resources and pack
+        shell: bash
+        run: |
+          OUT="${{ matrix.artifact }}"
+          mkdir -p "pack/$OUT/resources"
+          cp -R "$HERITRIX_HOME" "pack/$OUT/resources/heritrix"
+          cp -R jre-trimmed "pack/$OUT/resources/jre"
+          cp README.md README_ko.md LICENSE NOTICE "pack/$OUT/"
+          BIN="target/${{ matrix.target }}/release/wayglass"
+          [ -f "$BIN.exe" ] && BIN="$BIN.exe"
+          cp "$BIN" "pack/$OUT/"
+          cd "pack/$OUT"
+          if [ "${{ matrix.jre_os }}" = "windows" ]; then
+            python -c "import shutil; shutil.make_archive('../$OUT', 'zip', '.')"
+          else
+            tar -czf "../$OUT.tar.gz" .
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            pack/*.tar.gz
+            pack/*.zip
+
+  desktop:
+    name: desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            artifact: wayglass-desktop-linux
+          - os: windows-latest
+            artifact: wayglass-desktop-windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Linux dependencies
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev libsoup-3.0-dev \
+            librsvg2-dev patchelf build-essential
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Stage resources
+        run: echo "The desktop bundle needs resources/heritrix and resources/jre; see scripts/stage_resources.sh"
+
+      - name: Build desktop app
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: |
+            src-tauri/target/release/wayglass-app
+            src-tauri/target/release/wayglass-app.exe
+
+  release:
+    name: publish
+    needs: [cli]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS || true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/**
+          generate_release_notes: true

@@ -1,0 +1,11 @@
+target/
+src-tauri/target/
+resources/heritrix/*
+resources/jre/*
+!resources/heritrix/README.txt
+!resources/jre/README.txt
+*.wacz
+*.warc
+*.warc.gz
+dist/
+.DS_Store

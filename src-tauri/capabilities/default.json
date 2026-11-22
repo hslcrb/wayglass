@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Default permissions for the Wayglass window",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

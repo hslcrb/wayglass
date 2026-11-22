@@ -1,0 +1,27 @@
+Wayglass
+Copyright (c) 2026 이호세 (hslcrb)
+
+This product bundles and calls third party components that keep their own
+licenses.
+
+1. Heritrix 3.19.0 (crawler)
+   Copyright (c) Internet Archive and contributors.
+   Licensed under the Apache License, Version 2.0.
+   https://github.com/internetarchive/heritrix3
+
+   crates/wayglass-core/assets/profile-crawler-beans.cxml is derived from the
+   default Heritrix 3 job profile shipped in heritrix-engine-3.19.0.jar
+   (org/archive/crawler/restlet/profile-crawler-beans.cxml). Comments and bean
+   definitions that Wayglass does not change are kept as they are. Modifications:
+   a small property override block, a seed list and an explicit hop limit are
+   written in at crawl time by crates/wayglass-core/src/heritrix.rs.
+
+2. Eclipse Temurin JRE 21 (runtime for Heritrix, release packages only)
+   Copyright (c) Eclipse Adoptium and contributors.
+   Licensed under GPLv2 with the Classpath Exception.
+
+3. Zip, flate2, serde, sha1 and sha2 Rust crates, under their respective
+   MIT or Apache-2.0 licenses.
+
+The WACZ packaging follows the Web Archive Collection Zipped specification
+(https://specs.webrecorder.net/wacz/1.1.1/).

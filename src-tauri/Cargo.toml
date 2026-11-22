@@ -1,0 +1,31 @@
+[package]
+name = "wayglass-app"
+version = "0.1.0"
+edition = "2021"
+description = "Wayglass desktop app: archive and replay the web"
+authors = ["hslcrb <sea35652@gmail.com>"]
+license = "MIT"
+repository = "https://github.com/hslcrb/wayglass"
+default-run = "wayglass-app"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wayglass-core = { path = "../crates/wayglass-core", version = "0.1.0" }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+[workspace]

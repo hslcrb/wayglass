@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayglass</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dark-theme">
+    <div class="wrapper">
+        <div class="title-area">
+            <div class="text-group">
+                <h1>Wayglass</h1>
+                <p class="subtitle">Minimal Web Archiver &amp; Wayback Replay</p>
+            </div>
+            <div class="title-actions">
+                <button class="theme-toggle" id="themeToggle" title="Theme">◐</button>
+            </div>
+        </div>
+
+        <nav class="tab-bar" role="tablist">
+            <button class="tab active" data-tab="archive" role="tab">Archive</button>
+            <button class="tab" data-tab="replay" role="tab">Replay</button>
+            <span class="tab-rule"></span>
+            <span class="tab-meta" id="engineMeta">checking heritrix…</span>
+        </nav>
+
+        <!-- ARCHIVE -->
+        <section id="pane-archive" class="pane active">
+            <div class="glass-panel">
+                <div class="path-row">
+                    <span class="path-icon">▤</span>
+                    <input type="text" id="savePath" title="Save folder (type or pick)">
+                    <button id="changePathBtn" class="btn-micro" title="Change folder">edit</button>
+                </div>
+
+                <div class="input-row">
+                    <input type="text" id="urlInput" placeholder="https://example.com/ to capture…" autocomplete="off" spellcheck="false">
+                    <button id="archiveBtn" class="btn btn-primary">
+                        <span class="text">Archive</span>
+                        <div class="spinner"></div>
+                    </button>
+                </div>
+
+                <div class="options-row">
+                    <label class="field">
+                        <span>hops</span>
+                        <select id="depthSelect">
+                            <option value="0">0 seed only</option>
+                            <option value="1" selected>1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>max pages</span>
+                        <input type="number" id="maxUrlsInput" value="200" min="1" max="100000">
+                    </label>
+                    <label class="field wide">
+                        <span>file name</span>
+                        <input type="text" id="fileNameInput" value="capture.wacz">
+                    </label>
+                </div>
+
+                <div class="status-area">
+                    <div class="status-msg" id="statusMsg">Ready. The archive runs Heritrix locally.</div>
+                    <div class="action-buttons" id="actionButtons" style="display:none">
+                        <button class="btn-action" id="openFolderBtn">open folder</button>
+                        <button class="btn-action" id="openInReplayBtn">open in replay</button>
+                    </div>
+                </div>
+
+                <div class="progress-area" id="progressArea">
+                    <div class="bar-bg">
+                        <div class="bar-fill" id="barFill"></div>
+                    </div>
+                    <div class="status-row">
+                        <span id="progPercent">0%</span>
+                        <span id="progDetail">waiting…</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel log-panel">
+                <div class="panel-head">
+                    <span>heritrix log</span>
+                    <button class="btn-micro" id="clearLogBtn">clear</button>
+                </div>
+                <pre class="log-view" id="logView"></pre>
+            </div>
+        </section>
+
+        <!-- REPLAY -->
+        <section id="pane-replay" class="pane">
+            <div class="glass-panel">
+                <div class="path-row">
+                    <span class="path-icon">▤</span>
+                    <input type="text" id="archivePath" title="Archive path (type or pick)">
+                    <button id="openArchiveBtn" class="btn-micro" title="Open .wacz or .warc">open</button>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="searchInput" placeholder="find a captured url…" autocomplete="off" spellcheck="false">
+                    <button id="searchBtn" class="btn btn-primary">
+                        <span class="text">Find</span>
+                        <div class="spinner"></div>
+                    </button>
+                </div>
+                <div class="status-area">
+                    <div class="status-msg" id="replayStatus">No archive open.</div>
+                </div>
+            </div>
+
+            <div class="replay-grid">
+                <div class="glass-panel list-panel">
+                    <div class="panel-head">
+                        <span>captures</span>
+                        <span class="count" id="captureCount"></span>
+                    </div>
+                    <div class="url-list" id="urlList"></div>
+                </div>
+
+                <div class="glass-panel viewer-panel">
+                    <div class="viewer-head">
+                        <select id="timelineSelect" class="timeline"></select>
+                        <span class="viewer-url" id="viewerUrl"></span>
+                        <button class="btn-micro" id="inspectBtn">inspect</button>
+                    </div>
+                    <iframe id="replayFrame" class="replay-frame" title="replayed page"></iframe>
+                    <div class="inspector" id="inspector" style="display:none">
+                        <div class="panel-head"><span>inspector</span><button class="btn-micro" id="closeInspector">close</button></div>
+                        <div class="inspector-body" id="inspectorBody"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-area">
+            <span class="footer-note" id="footerNote">wayglass 0.1.0</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

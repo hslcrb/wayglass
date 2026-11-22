@@ -1,0 +1,16 @@
+[package]
+name = "wayglass-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "WARC/WACZ archiving core with a local Wayback replay server and Heritrix integration"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+flate2 = { workspace = true }
+sha1 = { workspace = true }
+sha2 = { workspace = true }
+zip = { workspace = true }
