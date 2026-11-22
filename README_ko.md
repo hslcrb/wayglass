@@ -1,5 +1,7 @@
 # Wayglass
 
+<p align="center"><img src="assets/logo/wayglass-256.png" width="96" alt="Wayglass"></p>
+
 미니멀 웹 아카이버와 웨이백 리플레이. Heritrix 3.19.0과 Rust로 작성한 WARC/WACZ 코어 위에서 동작합니다.
 페이지를 수집해 WACZ로 묶고, 웨이백머신처럼 로컬에서 다시 열어 봅니다. HTML, CSS, JS, 이미지, 폰트까지 모두 아카이브에서 나옵니다.
 

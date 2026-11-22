@@ -1,5 +1,7 @@
 # Wayglass
 
+<p align="center"><img src="assets/logo/wayglass-256.png" width="96" alt="Wayglass"></p>
+
 Minimal web archiver and Wayback replay, built on Heritrix 3.19.0 and a WARC/WACZ core written in Rust.
 Capture a page, package it as a WACZ, and replay it locally like the Wayback Machine: HTML, CSS, JS, images and fonts all come from the archive.
 
