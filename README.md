@@ -21,10 +21,21 @@ wayglass serve example.wacz --port 8080
 
 ### Release packages (Linux, Windows)
 
-- `wayglass-linux-x64.tar.gz`: `wayglass` binary, `heritrix-3.19.0`, a trimmed Java 21 runtime, `install.sh`.
-- `wayglass-windows-x64.zip`: `wayglass.exe`, `heritrix-3.19.0`, a trimmed Java 21 runtime.
+Each platform ships in two archives; extract both into the same folder:
 
-Unpack anywhere. The binary looks for `resources/heritrix` and `resources/jre` next to itself, then for `WAYGLASS_HERITRIX_HOME` and `WAYGLASS_JAVA_HOME`, then for a `java` on `PATH`.
+- `wayglass-linux-x64.tar.gz`: `wayglass`, `resources/heritrix` (Heritrix 3.19.0), docs, `install.sh`.
+- `wayglass-jre21-linux-x64.tar.gz`: `resources/jre`, a jlink trimmed Java 21 runtime.
+- `wayglass-windows-x64.zip`: `wayglass.exe`, `resources/heritrix`, docs.
+- `wayglass-jre21-windows-x64.zip`: `resources/jre`.
+
+```bash
+mkdir wayglass && cd wayglass
+tar -xzf ../wayglass-linux-x64.tar.gz
+tar -xzf ../wayglass-jre21-linux-x64.tar.gz
+./wayglass doctor
+```
+
+The separate JRE archive is optional when you already have Java 21. The binary looks for `resources/heritrix` and `resources/jre` next to itself, then for `WAYGLASS_HERITRIX_HOME` and `WAYGLASS_JAVA_HOME`, then for a `java` on `PATH`.
 
 ### From source
 

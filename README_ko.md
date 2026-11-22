@@ -21,10 +21,21 @@ wayglass serve example.wacz --port 8080
 
 ### 릴리즈 패키지 (Linux, Windows)
 
-- `wayglass-linux-x64.tar.gz`: `wayglass` 실행 파일, `heritrix-3.19.0`, 경량 Java 21 런타임, `install.sh`.
-- `wayglass-windows-x64.zip`: `wayglass.exe`, `heritrix-3.19.0`, 경량 Java 21 런타임.
+플랫폼마다 두 개로 나뉘어 있습니다. 같은 폴더에 둘 다 풀면 완성됩니다.
 
-압축을 풀면 끝입니다. 실행 파일은 자기 옆의 `resources/heritrix`와 `resources/jre`를 먼저 찾고, 그다음 `WAYGLASS_HERITRIX_HOME`, `WAYGLASS_JAVA_HOME`, 마지막으로 `PATH`의 `java`를 사용합니다.
+- `wayglass-linux-x64.tar.gz`: `wayglass` 실행 파일, `resources/heritrix`(Heritrix 3.19.0), 문서, `install.sh`.
+- `wayglass-jre21-linux-x64.tar.gz`: `resources/jre`, jlink로 줄인 Java 21 런타임.
+- `wayglass-windows-x64.zip`: `wayglass.exe`, `resources/heritrix`, 문서.
+- `wayglass-jre21-windows-x64.zip`: `resources/jre`.
+
+```bash
+mkdir wayglass && cd wayglass
+tar -xzf ../wayglass-linux-x64.tar.gz
+tar -xzf ../wayglass-jre21-linux-x64.tar.gz
+./wayglass doctor
+```
+
+이미 Java 21이 있으면 JRE 압축은 받지 않아도 됩니다. 실행 파일은 자기 옆의 `resources/heritrix`와 `resources/jre`를 먼저 찾고, 그다음 `WAYGLASS_HERITRIX_HOME`, `WAYGLASS_JAVA_HOME`, 마지막으로 `PATH`의 `java`를 사용합니다.
 
 ### 소스에서
 
