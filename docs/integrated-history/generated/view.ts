@@ -1,8 +1,8 @@
 type Node = { tag: string; props: Record<string, unknown> | null; children: (Node | string)[] };
-export namespace JSX {
+export namespace h { export namespace JSX {
   export type Element = Node;
   export interface IntrinsicElements { [name: string]: Record<string, unknown> }
-}
+} }
 export function h(tag: string, props: Record<string, unknown> | null, ...children: (Node | string)[]): Node {
   return {tag,props,children};
 }
