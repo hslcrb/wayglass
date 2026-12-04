@@ -9,7 +9,7 @@ export function h(tag: string, props: Record<string, unknown> | null, ...childre
 const escape = (s: unknown) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));
 export function render(n: Node | string): string {
   if (typeof n === 'string') return escape(n);
-  if (!['main','article','h1','section','h2','p'].includes(n.tag)) throw new Error('invalid tag');
+  if (!['main','article','h1','section','h2','h3','p'].includes(n.tag)) throw new Error('invalid tag');
   const attrs = Object.entries(n.props ?? {}).map(([k,v]) => {
     if (!['lang','id'].includes(k)) throw new Error('invalid attribute');
     return ' '+k+'="'+escape(v)+'"';
