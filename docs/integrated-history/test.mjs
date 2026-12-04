@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { generate } from './generate.mjs';
+const source=readFileSync(new URL('./history.md',import.meta.url),'utf8');
+const output=generate(source);
+assert.equal((output.match(/<section /g)||[]).length,12);
+assert.equal((output.match(/<article /g)||[]).length,3);
+assert.equal(generate(source),output);
+assert.notEqual(generate(source.replace('Wayglass는','Wayglass 도구는')),output);
+assert.throws(()=>generate(source.replace('## ja','## xx')));
+assert.throws(()=>generate(source.replace('### E02','### E09')));
+assert.throws(()=>generate(source.replace('Wayglass는','<script>')));
+assert.throws(()=>generate(source+'\n## ko'));
+console.log('8 assertions passed');
