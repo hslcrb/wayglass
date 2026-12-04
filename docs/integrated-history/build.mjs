@@ -1,0 +1,15 @@
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const root = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+execFileSync(process.execPath,[resolve(root,'generate.mjs')],{stdio:'inherit'});
+execFileSync('tsc',['--strict','--jsx','react','--jsxFactory','h','--target','ES2020','--module','commonjs','--outDir',resolve(root,'build'),resolve(root,'generated/history.tsx')],{stdio:'inherit'});
+const {history}=require(resolve(root,'build/history.js'));
+const {render}=require(resolve(root,'build/view.js'));
+const css=readFileSync(resolve(root,'../../ui/style.css'),'utf8');
+const html='<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wayglass history</title><style>'+css+'\nmain{max-width:75ch;margin:auto;padding:2rem}article{padding:1rem;border:1px solid var(--glass-border);border-radius:8px;margin:1rem 0}section{margin:1rem 0;line-height:1.7}h2{font-size:1.2rem}h1{font-size:2rem}</style><body>'+render(history)+'</body></html>';
+mkdirSync(resolve(root,'build'),{recursive:true});
+writeFileSync(resolve(root,'build/index.html'),html);
