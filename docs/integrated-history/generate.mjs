@@ -27,10 +27,10 @@ export function generate(source) {
   }
   const q = JSON.stringify;
   const markup = Object.entries(sections).map(([key, items]) =>
-    '  <article lang='+q(key)+'><h1>Wayglass</h1>\n'+items.map(x=>
-      '    <section id='+q(key+'-'+x.id)+'><h2>{'+q(x.title)+'}</h2>'+x.body.map(p=>'<p>{'+q(p)+'}</p>').join('')+'</section>'
+    '  <article id='+q(key)+' lang='+q(key)+'><h2>{'+q(({ko:'한국어',en:'English',ja:'日本語'})[key])+'}</h2>\n'+items.map(x=>
+      '    <section id='+q(key+'-'+x.id)+'><h3>{'+q(x.title)+'}</h3>'+x.body.map(p=>'<p>{'+q(p)+'}</p>').join('')+'</section>'
     ).join('\n')+'\n  </article>').join('\n');
-  return '// Generated from history.md; do not edit.\nimport { h } from "./view";\nexport const history = <main>\n'+markup+'\n</main>;\n';
+  return '// Generated from history.md; do not edit.\nimport { h } from "./view";\nexport const history = <main id="content"><h1>Wayglass — Integrated history</h1>\n'+markup+'\n</main>;\n';
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = resolve(root,'generated/history.tsx');
