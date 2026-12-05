@@ -1,0 +1,16 @@
+{
+  "name": "wayglass-docs",
+  "private": true,
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "build": "npm run docs:build",
+    "test": "npm run docs:build",
+    "docs:build": "node docs/integrated-history/build.mjs && node docs/integrated-history/test.mjs",
+    "docs:verify": "python docs/integrated-history/verify-docs.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

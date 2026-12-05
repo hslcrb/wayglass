@@ -11,4 +11,6 @@ assert.throws(()=>generate(source.replace('## ja','## xx')));
 assert.throws(()=>generate(source.replace('### E02','### E09')));
 assert.throws(()=>generate(source.replace('Wayglass는','<script>')));
 assert.throws(()=>generate(source+'\n## ko'));
-console.log('8 assertions passed');
+assert.throws(()=>generate(source+'\n\u2014'),/U\+2014/);
+assert.ok(!output.includes('\u2014'));
+console.log('10 assertions passed');

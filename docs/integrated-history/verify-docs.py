@@ -1,7 +1,7 @@
 """Run offline document checks in a disposable mirror; does not test Rust/Tauri."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from shutil import copy2
+from shutil import copy2, copytree
 import hashlib
 import subprocess
 from html.parser import HTMLParser
@@ -37,7 +37,9 @@ def contrast(a, b):
     return (y+.05)/(x+.05)
 
 with TemporaryDirectory(prefix='wayglass-docs-') as tmp:
-    root = Path(tmp)
+    repo = Path(tmp)
+    root = repo / 'docs' / 'integrated-history'
+    copytree(ROOT.parents[1] / 'node_modules' / 'typescript', repo / 'node_modules' / 'typescript')
     for name in FILES:
         target = root/name
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -48,6 +50,8 @@ with TemporaryDirectory(prefix='wayglass-docs-') as tmp:
     index = root/'build/index.html'
     original = source.read_text()
     baseline = index.read_text()
+    assert chr(0x2014) not in baseline
+    assert chr(0x2014) not in (root/'generated/history.tsx').read_text()
     source.write_text(original.replace('Wayglass는','Wayglass 도구는',1))
     run('node','build.mjs',cwd=root,check=True)
     modified = index.read_text()
@@ -58,7 +62,7 @@ with TemporaryDirectory(prefix='wayglass-docs-') as tmp:
     print('PASS actual-source edit and unchanged EN/JA')
     source.write_text(original.replace('## ja','## xx',1))
     invalid = run('node','build.mjs',cwd=root,capture_output=True,text=True)
-    assert invalid.returncode != 0 and not index.exists()
+    assert invalid.returncode != 0 and not index.exists() and not (root/'generated/history.tsx').exists()
     print('PASS rejected locale, stale HTML removed:', invalid.returncode, 'Error: unsupported Markdown')
     source.write_text(original)
     run('node','build.mjs',cwd=root,check=True)
