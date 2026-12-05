@@ -9,3 +9,8 @@ resources/jre/*
 *.warc.gz
 dist/
 .DS_Store
+
+# Integrated history documentation build outputs
+/node_modules/
+/docs/integrated-history/build/
+/docs/integrated-history/generated/history.tsx
