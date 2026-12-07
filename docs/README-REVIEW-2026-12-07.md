@@ -13,3 +13,7 @@ The existing development-log link remains; a separate link now exposes the Korea
 Read the whole README, integrated history and workspace manifest. Confirmed that Cargo includes the core/CLI and excludes the Tauri shell. Checked the new history destination and existing Markdown/image destinations against the base Git tree. No applicable AGENTS/CONTRIBUTING file was present in that tree.
 
 This is a documentation-only inspection. Rust builds, release downloads, Heritrix crawls, replay behavior, desktop builds and Windows execution were not rerun. No release, workflow or product source was changed.
+
+## Linked Korean edition
+
+After integration of the English correction at `4c5173252cd22a2c50ec386251be79504aed1397`, read the linked Korean README in full. Its opening repeated the same claim that the CLI binaries had been executed, while its verification table and limits stated that Windows execution had not occurred. Applied the same Linux/Windows distinction and integrated-history entry point in Korean. The task branch was fast-forwarded to the inspected integration commit before this follow-up. No additional platform execution or release validation is claimed.
