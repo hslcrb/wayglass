@@ -13,11 +13,12 @@ wayglass serve example.wacz --port 8080
 
 - 릴리즈: https://github.com/hslcrb/wayglass/releases/tag/v0.1.0
 - 개발기: [docs/DEVLOG.md](docs/DEVLOG.md)
+- [한국어·English·日本語 통합 개발기](docs/integrated-history/history.md): 구현 근거와 조사·검증 범위
 - English README: [README.md](README.md)
 
 ## 현재 상태
 
-0.1.0은 Linux와 Windows용 CLI, WACZ 쓰기와 읽기, 로컬 리플레이 서버, Tauri v2 데스크톱 앱 소스를 담고 있습니다. CLI 바이너리는 이 환경에서 직접 빌드하고 실행해 검증했습니다. 데스크톱 앱은 소스만 포함하며 바이너리는 이번 릴리즈에 없습니다. 빌드 환경에 GTK/WebKit 개발 라이브러리가 없고 프로세스당 메모리 한도가 2GB였기 때문입니다. 빌드 방법은 "데스크톱 앱" 절에 있습니다.
+0.1.0은 Linux와 Windows용 CLI, WACZ 쓰기와 읽기, 로컬 리플레이 서버, Tauri v2 데스크톱 앱 소스를 담고 있습니다. Linux CLI는 로컬에서 실행해 검증했습니다. Windows CLI는 교차 빌드와 임포트 검사만 했으며 Windows에서 실행하지 않았습니다. 데스크톱 앱은 소스만 포함하며 바이너리는 이번 릴리즈에 없습니다. 빌드 환경에 GTK/WebKit 개발 라이브러리가 없고 프로세스당 메모리 한도가 2GB였기 때문입니다. 빌드 방법은 "데스크톱 앱" 절에 있습니다.
 
 ## 설계 원칙
 
