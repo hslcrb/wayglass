@@ -13,11 +13,12 @@ wayglass serve example.wacz --port 8080
 
 - Release: https://github.com/hslcrb/wayglass/releases/tag/v0.1.0
 - Development log: [docs/DEVLOG.md](docs/DEVLOG.md)
+- Integrated history (KO / EN / JA): [evidence and review limits](docs/integrated-history/history.md)
 - Korean README: [README_ko.md](README_ko.md)
 
 ## Status
 
-Wayglass 0.1.0 ships a working CLI for Linux and Windows, a WACZ writer and reader, a local replay server, and the complete source of a Tauri v2 desktop app. The CLI binaries were built and tested on this machine. The desktop app source is included but no desktop binary is part of this release, because the build machine has no GTK/WebKit development libraries and a 2 GB per process memory limit. Section "Desktop app" explains how to build it.
+Wayglass 0.1.0 ships a working CLI for Linux and Windows, a WACZ writer and reader, a local replay server, and the complete source of a Tauri v2 desktop app. The Linux CLI was tested locally. The Windows CLI was cross-built and inspected, but has not been run on Windows. The desktop app source is included but no desktop binary is part of this release, because the build machine has no GTK/WebKit development libraries and a 2 GB per process memory limit. Section "Desktop app" explains how to build it.
 
 ## Design
 
